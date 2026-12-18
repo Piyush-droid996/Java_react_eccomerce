@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title">
+  <title id="title">Home and kitchen</title>
+  <rect width="480" height="320" rx="24" fill="#f1f8ed"/>
+  <circle cx="382" cy="76" r="48" fill="#d9edcf"/>
+  <path d="m90 144 150-98 150 98" fill="none" stroke="#4d7c0f" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"/>
+  <path d="M119 137v105h242V137" fill="#fffdf5" stroke="#4d7c0f" stroke-linejoin="round" stroke-width="10"/>
+  <rect x="205" y="174" width="72" height="68" rx="8" fill="#facc15"/>
+  <path d="M217 174v-19a24 24 0 0 1 48 0v19m-24 27v18" fill="none" stroke="#a16207" stroke-linecap="round" stroke-width="8"/>
+  <text x="240" y="294" fill="#365314" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">HOME &amp; KITCHEN</text>
+</svg>

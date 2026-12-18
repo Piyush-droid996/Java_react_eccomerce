@@ -14,10 +14,6 @@ function EditCategory() {
     description: "",
   });
 
-  useEffect(() => {
-    loadCategory();
-  }, []);
-
   const loadCategory = async () => {
     try {
       const response = await categoryService.getCategoryById(id);
@@ -26,6 +22,10 @@ function EditCategory() {
       console.error(error);
     }
   };
+
+  useEffect(() => {
+    loadCategory();
+  }, [id]);
 
   const handleChange = (e) => {
     setCategory({

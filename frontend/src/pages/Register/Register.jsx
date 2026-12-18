@@ -1,12 +1,7 @@
-import MainLayout from "../../layouts/MainLayout";
 import RegisterForm from "../../components/auth/RegisterForm/RegisterForm";
 
 function Register() {
-  return (
-    <MainLayout>
-      <RegisterForm />
-    </MainLayout>
-  );
+  return <RegisterForm />;
 }
 
 export default Register;

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title">
+  <title id="title">Books</title>
+  <rect width="480" height="320" rx="24" fill="#f5f0ff"/>
+  <circle cx="384" cy="77" r="45" fill="#e5d8ff"/>
+  <path d="M100 92q55-23 112 3v145q-57-26-112-3z" fill="#7c3aed"/>
+  <path d="M212 95q57-26 112-3v145q-55-23-112 3z" fill="#a78bfa"/>
+  <path d="M212 95v145" stroke="#ede9fe" stroke-width="8"/>
+  <path d="M119 125q34-9 68 2m-68 23q34-9 68 2m-68 23q34-9 68 2m45-50q34-11 68-2m-68 25q34-11 68-2m-68 25q34-11 68-2" fill="none" stroke="#ede9fe" stroke-linecap="round" stroke-width="6"/>
+  <text x="240" y="294" fill="#5b21b6" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">BOOKS</text>
+</svg>

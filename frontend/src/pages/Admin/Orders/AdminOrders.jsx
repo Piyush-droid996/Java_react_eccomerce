@@ -5,10 +5,6 @@ import orderService from "../../../services/orderService";
 function AdminOrders() {
   const [orders, setOrders] = useState([]);
 
-  useEffect(() => {
-    loadOrders();
-  }, []);
-
   const loadOrders = async () => {
     try {
       const response = await orderService.getAllOrders();
@@ -18,6 +14,10 @@ function AdminOrders() {
       alert("Unable to load orders");
     }
   };
+
+  useEffect(() => {
+    loadOrders();
+  }, []);
 
   return (
     <div className="container mt-4">

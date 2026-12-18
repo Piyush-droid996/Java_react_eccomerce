@@ -143,7 +143,8 @@ public class ProductServiceImpl implements IProductService {
             int page,
             int size,
             String sortBy,
-            String direction) {
+            String direction,
+            Long categoryId) {
 
         Sort sort = direction.equalsIgnoreCase("desc")
                 ? Sort.by(sortBy).descending()
@@ -153,11 +154,22 @@ public class ProductServiceImpl implements IProductService {
 
         Page<Product> productPage;
 
-        if (keyword == null || keyword.isBlank()) {
-            productPage = productRepository.findAll(pageable);
-        } else {
+        boolean hasKeyword = keyword != null && !keyword.isBlank();
+
+        if (categoryId != null && hasKeyword) {
+            productPage = productRepository
+                    .findByNameContainingIgnoreCaseAndCategoryCategoryId(
+                            keyword,
+                            categoryId,
+                            pageable);
+        } else if (categoryId != null) {
+            productPage = productRepository
+                    .findAllByCategoryCategoryId(categoryId, pageable);
+        } else if (hasKeyword) {
             productPage = productRepository
                     .findByNameContainingIgnoreCase(keyword, pageable);
+        } else {
+            productPage = productRepository.findAll(pageable);
         }
 
         return productPage.map(this::mapToResponse);

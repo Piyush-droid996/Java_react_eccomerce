@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title">
+  <title id="title">Fashion</title>
+  <rect width="480" height="320" rx="24" fill="#fff0f3"/>
+  <circle cx="94" cy="76" r="42" fill="#ffd6e0"/>
+  <path d="m160 87 42-24 38 22 43-22 40 24 31 63-42 19-16-29v114H153V140l-17 29-42-19z" fill="#db2777"/>
+  <path d="m202 63 17 36 21-14 21 14 19-36" fill="none" stroke="#fce7f3" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  <path d="M153 238h143" stroke="#9d174d" stroke-linecap="round" stroke-width="8"/>
+  <text x="240" y="294" fill="#9d174d" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">FASHION</text>
+</svg>

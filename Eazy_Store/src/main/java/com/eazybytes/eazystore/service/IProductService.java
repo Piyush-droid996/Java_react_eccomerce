@@ -21,7 +21,8 @@ public interface IProductService {
             int page,
             int size,
             String sortBy,
-            String direction
+            String direction,
+            Long categoryId
     );
 	List<ProductResponse> getProductsByCategory(Long categoryId);
 }

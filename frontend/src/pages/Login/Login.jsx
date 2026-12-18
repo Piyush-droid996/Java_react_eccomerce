@@ -1,12 +1,7 @@
-import MainLayout from "../../layouts/MainLayout";
 import LoginForm from "../../components/auth/LoginForm/LoginForm";
 
 function Login() {
-  return (
-    <MainLayout>
-      <LoginForm />
-    </MainLayout>
-  );
+  return <LoginForm />;
 }
 
 export default Login;

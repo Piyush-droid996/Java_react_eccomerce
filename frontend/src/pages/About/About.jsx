@@ -1,12 +1,5 @@
-//import React from "react";
-import MainLayout from "../../layouts/MainLayout";
-
 function About() {
-  return (
-    <MainLayout>
-      <h1>About</h1>
-    </MainLayout>
-  );
+  return <section className="content-page container"><h1>About</h1></section>;
 }
 
 export default About;

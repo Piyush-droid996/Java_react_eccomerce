@@ -1,18 +1,18 @@
 import { Link } from "react-router-dom";
+import { FaShoppingCart } from "react-icons/fa";
 
 function EmptyCart() {
   return (
-    <div className="container text-center mt-5">
-      <h2>Your Cart is Empty 🛒</h2>
-
-      <p className="text-muted mt-3">
+    <section className="container empty-cart">
+      <div className="empty-cart-icon" aria-hidden="true"><FaShoppingCart /></div>
+      <h1>Your cart is empty</h1>
+      <p>
         Looks like you haven't added anything yet.
       </p>
-
-      <Link to="/" className="btn btn-primary mt-3">
+      <Link to="/" className="btn btn-primary">
         Continue Shopping
       </Link>
-    </div>
+    </section>
   );
 }
 

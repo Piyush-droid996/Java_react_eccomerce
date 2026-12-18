@@ -7,10 +7,6 @@ function OrderDetails() {
 
   const [order, setOrder] = useState(null);
 
-  useEffect(() => {
-    loadOrder();
-  }, []);
-
   const loadOrder = async () => {
     try {
       const response = await orderService.getOrderById(id);
@@ -20,6 +16,10 @@ function OrderDetails() {
       alert("Unable to load order");
     }
   };
+
+  useEffect(() => {
+    loadOrder();
+  }, [id]);
 
   if (!order) {
     return (

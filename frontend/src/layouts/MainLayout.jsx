@@ -3,11 +3,11 @@ import Footer from "../components/common/Footer/Footer";
 
 function MainLayout({ children }) {
   return (
-    <>
+    <div className="app-shell">
       <Header />
-      <main>{children}</main>
+      <main className="site-main">{children}</main>
       <Footer />
-    </>
+    </div>
   );
 }
 

@@ -4,10 +4,6 @@ import userService from "../../../services/userService";
 function UserList() {
   const [users, setUsers] = useState([]);
 
-  useEffect(() => {
-    loadUsers();
-  }, []);
-
   const loadUsers = async () => {
     try {
       const response = await userService.getAllUsers();
@@ -17,6 +13,10 @@ function UserList() {
       alert("Unable to load users");
     }
   };
+
+  useEffect(() => {
+    loadUsers();
+  }, []);
 
   return (
     <div className="container mt-4">

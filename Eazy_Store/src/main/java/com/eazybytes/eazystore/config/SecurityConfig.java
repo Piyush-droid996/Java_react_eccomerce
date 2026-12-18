@@ -227,6 +227,18 @@ public class SecurityConfig {
 
                     // Orders
 
+                    .requestMatchers(
+                            HttpMethod.GET,
+                            "/api/v1/orders/admin"
+                    )
+                    .hasRole("ADMIN")
+
+                    .requestMatchers(
+                            HttpMethod.PUT,
+                            "/api/v1/orders/*/status"
+                    )
+                    .hasRole("ADMIN")
+
                     .requestMatchers("/api/v1/orders/**")
                     .hasAnyRole(
                             "USER",

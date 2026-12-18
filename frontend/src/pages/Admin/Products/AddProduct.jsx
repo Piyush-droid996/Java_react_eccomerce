@@ -11,9 +11,6 @@ function AddProduct() {
     categoryId: "",
   });
   const [categories, setCategories] = useState([]);
-  useEffect(() => {
-    fetchCategories();
-  }, []);
   const fetchCategories = async () => {
     try {
       console.log("Fetching categories...");

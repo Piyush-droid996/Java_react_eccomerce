@@ -4,6 +4,7 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.function.Function;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -15,15 +16,20 @@ import io.jsonwebtoken.security.Keys;
 @Service
 public class JwtService {
 
-    private static final String SECRET =
-            "bXlzZWNyZXRrZXlteXNlY3JldGtleW15c2VjcmV0a2V5MTIzNDU2";
-    public boolean isTokenValid(String token, UserDetails userDetails) {
+    private final SecretKey signingKey;
 
+    public JwtService(@Value("${jwt.secret}") String secret) {
+        byte[] keyBytes = Decoders.BASE64.decode(secret);
+        this.signingKey = Keys.hmacShaKeyFor(keyBytes);
+    }
+
+    public boolean isTokenValid(String token, UserDetails userDetails) {
         String username = extractUsername(token);
 
         return username.equals(userDetails.getUsername())
                 && !isTokenExpired(token);
     }
+
     public Date extractExpiration(String token) {
         return extractClaim(token, Claims::getExpiration);
     }
@@ -31,47 +37,32 @@ public class JwtService {
     private boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());
     }
-    // Generate JWT Token
-    public String generateToken(String email) {
 
+    public String generateToken(String email) {
         return Jwts.builder()
                 .subject(email)
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
-                .signWith(getSigningKey())
+                .signWith(signingKey)
                 .compact();
     }
 
-    // Extract username(email) from JWT
     public String extractUsername(String token) {
-
         return extractClaim(token, Claims::getSubject);
     }
 
-    // Generic method to extract any claim
-    public <T> T extractClaim(String token,
-                              Function<Claims, T> claimsResolver) {
-
+    public <T> T extractClaim(
+            String token,
+            Function<Claims, T> claimsResolver) {
         Claims claims = extractAllClaims(token);
-
         return claimsResolver.apply(claims);
     }
 
-    // Read all claims after verifying JWT signature
     private Claims extractAllClaims(String token) {
-
         return Jwts.parser()
-                .verifyWith(getSigningKey())
+                .verifyWith(signingKey)
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-    }
-
-    // Create signing key using secret
-    private SecretKey getSigningKey() {
-
-        byte[] keyBytes = Decoders.BASE64.decode(SECRET);
-
-        return Keys.hmacShaKeyFor(keyBytes);
     }
 }

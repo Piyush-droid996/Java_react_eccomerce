@@ -1,12 +1,5 @@
-//import React from "react";
-import MainLayout from "../../layouts/MainLayout";
-
 function Contact() {
-  return (
-    <MainLayout>
-      <h1>Contact</h1>
-    </MainLayout>
-  );
+  return <section className="content-page container"><h1>Contact</h1></section>;
 }
 
 export default Contact;

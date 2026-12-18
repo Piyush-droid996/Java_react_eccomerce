@@ -1,7 +1,12 @@
-import React from "react";
-
-function ProductImages() {
-  return <div>ProductImages</div>;
+function ProductImages({ product }) {
+  return (
+    <img
+      src={product.imageUrl}
+      alt={product.name}
+      className="product-detail-image"
+      loading="eager"
+    />
+  );
 }
 
 export default ProductImages;

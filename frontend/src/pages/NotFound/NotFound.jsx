@@ -1,12 +1,5 @@
-//import React from "react";
-import MainLayout from "../../layouts/MainLayout";
-
 function NotFound() {
-  return (
-    <MainLayout>
-      <h1>NotFound</h1>
-    </MainLayout>
-  );
+  return <section className="content-page container"><h1>Page not found</h1></section>;
 }
 
 export default NotFound;

@@ -18,11 +18,6 @@ function EditProduct() {
     categoryId: "",
   });
 
-  useEffect(() => {
-    fetchCategories();
-    loadProduct();
-  }, []);
-
   const fetchCategories = async () => {
     try {
       const response = await getAllCategories();
@@ -31,6 +26,11 @@ function EditProduct() {
       console.error(error);
     }
   };
+
+  useEffect(() => {
+    fetchCategories();
+    loadProduct();
+  }, [id]);
 
   const loadProduct = async () => {
     try {

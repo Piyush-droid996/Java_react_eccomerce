@@ -1,132 +1,167 @@
-.top-bar {
-  background: #5b21b6;
-  color: white;
-  text-align: center;
-  padding: 8px;
-  font-size: 14px;
+.site-header {
+  z-index: 1020;
+  border-bottom: 1px solid var(--color-border);
+  background: rgb(255 255 255 / 96%) !important;
+  box-shadow: 0 4px 20px rgb(23 36 59 / 4%);
+  backdrop-filter: blur(14px);
 }
 
-.header {
-  background: white;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
-  position: sticky;
-  top: 0;
-  z-index: 999;
+.site-header > .container {
+  min-height: 76px;
+  gap: 24px;
 }
 
-.container {
-  /* width: 90%;
-  max-width: 1300px; */
-  margin: auto;
-  height: 80px;
-
-  display: flex;
-  justify-content: space-between;
+.site-brand {
+  display: inline-flex;
   align-items: center;
-}
-
-.logo {
-  text-decoration: none;
-  color: #5b21b6;
-  font-size: 30px;
-  font-weight: bold;
-
-  display: flex;
   gap: 10px;
-  align-items: center;
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
 }
 
-.search-box {
-  width: 500px;
-
-  display: flex;
+.site-brand:hover {
+  color: var(--color-ink);
 }
 
-.search-box input {
-  flex: 1;
-  padding: 14px;
-  border: 1px solid #ddd;
-  outline: none;
-  border-radius: 10px 0 0 10px;
+.site-brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.05rem;
 }
 
-.search-box button {
-  background: #5b21b6;
-  color: white;
-  border: none;
-  padding: 0 30px;
-  border-radius: 0 10px 10px 0;
+.site-brand-accent {
+  color: var(--color-primary);
 }
 
-.eazynav ul {
-  display: flex;
-  gap: 35px;
-  list-style: none;
-  align-items: center;
+.site-nav-links {
+  gap: 4px;
 }
 
-.eazynav a {
-  text-decoration: none;
-  color: #222;
+.site-nav-links .nav-link {
+  padding: 10px 12px !important;
+  border-radius: 9px;
+  color: #526179;
+  font-size: 0.92rem;
   font-weight: 600;
 }
 
-.eazynav a:hover {
-  color: #5b21b6;
+.site-nav-links .nav-link:hover,
+.site-nav-links .nav-link:focus-visible {
+  background: #f0f3ff;
+  color: var(--color-primary);
 }
 
-.cart-icon {
-  position: relative;
-}
-
-.cart-badge {
-  width: 18px;
-  height: 18px;
-  background: #5b21b6;
-  color: white;
-  border-radius: 50%;
-
-  position: absolute;
-  top: -10px;
-  right: -10px;
-
-  font-size: 12px;
-
+.site-search {
   display: flex;
-  justify-content: center;
+  width: min(280px, 100%);
+  gap: 8px;
+  margin: 0 12px 0 0;
+}
+
+.site-search .form-control {
+  min-width: 0;
+  background: #f8f9fc;
+}
+
+.site-search .btn {
+  display: grid;
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  place-items: center;
+}
+
+.site-cart-link,
+.site-login-link {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
 }
 
-.mobile-menu {
-  display: none;
-  border: none;
-  background: transparent;
-  font-size: 24px;
-}
-@media (max-width: 992px) {
-  .search-box {
-    width: 300px;
-  }
+.site-cart-link {
+  margin-right: 8px;
 }
 
-@media (max-width: 768px) {
-  .container {
+.site-cart-count {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 999px;
+  background: #e9edff;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.site-register-link {
+  margin-right: 4px;
+  color: var(--color-muted);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.site-register-link:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 991.98px) {
+  .site-header > .container {
     flex-wrap: wrap;
-    height: auto;
-    padding: 20px 0;
+    gap: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
-  .search-box {
+  .site-header .navbar-toggler {
+    margin-left: auto;
+  }
+
+  .site-header .navbar-collapse {
+    flex-basis: 100%;
+    padding: 10px 0 4px;
+  }
+
+  .site-nav-links {
+    align-items: stretch;
+    margin-bottom: 12px;
+  }
+
+  .site-search {
     width: 100%;
-    margin-top: 20px;
-    order: 3;
+    margin: 0 0 12px;
   }
 
-  .eazynav {
-    display: none;
+  .site-cart-link,
+  .site-register-link,
+  .site-login-link {
+    margin: 0 8px 8px 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .site-header > .container {
+    padding-right: 16px;
+    padding-left: 16px;
   }
 
-  .mobile-menu {
-    display: block;
+  .site-brand {
+    font-size: 1.16rem;
+  }
+
+  .site-brand-mark {
+    width: 34px;
+    height: 34px;
   }
 }

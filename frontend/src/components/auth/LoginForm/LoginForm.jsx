@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login as loginApi } from "../../../api/authApi";
 import { useAuth } from "../../../context/AuthContext";
+import "../AuthForm.css";
 
 function LoginForm() {
   const navigate = useNavigate();
@@ -11,6 +12,8 @@ function LoginForm() {
     email: "",
     password: "",
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (e) => {
     setFormData({
@@ -21,37 +24,35 @@ function LoginForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
+    setErrorMessage("");
 
     try {
-      // Call Backend API
       const response = await loginApi(formData);
-
-      console.log(response.data);
-
-      // Save JWT Token
       login(response.data.token, response.data.role);
-
-      // Redirect to Home
       navigate("/");
-    } catch (error) {
-      console.error(error);
-      alert("Invalid email or password");
+    } catch {
+      setErrorMessage("We couldn’t sign you in. Check your details and try again.");
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="container mt-5" style={{ maxWidth: "450px" }}>
-      <div className="card shadow p-4">
-        <h2 className="text-center mb-4">Login</h2>
+    <section className="auth-page">
+      <div className="auth-card">
+        <p className="eyebrow">Welcome back</p>
+        <h1>Sign in to EazyStore</h1>
+        <p className="auth-description">Access your cart and order history.</p>
 
         <form onSubmit={handleSubmit}>
           <div className="mb-3">
-            <label>Email</label>
-
+            <label htmlFor="login-email">Email address</label>
             <input
+              id="login-email"
               type="email"
               name="email"
               className="form-control"
+              autoComplete="email"
               value={formData.email}
               onChange={handleChange}
               required
@@ -59,29 +60,31 @@ function LoginForm() {
           </div>
 
           <div className="mb-3">
-            <label>Password</label>
-
+            <label htmlFor="login-password">Password</label>
             <input
+              id="login-password"
               type="password"
               name="password"
               className="form-control"
               value={formData.password}
               onChange={handleChange}
+              autoComplete="current-password"
               required
             />
           </div>
 
-          <button type="submit" className="btn btn-primary w-100">
-            Login
+          {errorMessage && <p className="form-message form-message-error" role="alert">{errorMessage}</p>}
+          <button type="submit" className="btn btn-primary w-100" disabled={submitting}>
+            {submitting ? "Signing in…" : "Sign in"}
           </button>
         </form>
 
         <div className="text-center mt-3">
-          <span>Don't have an account? </span>
+          <span>New to EazyStore? </span>
           <Link to="/register">Register</Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

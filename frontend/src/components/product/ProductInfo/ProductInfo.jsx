@@ -1,39 +1,44 @@
 import { useCart } from "../../../context/CartContext";
+import { useState } from "react";
 
 function ProductInfo({ product }) {
   const { addItem } = useCart();
+  const [adding, setAdding] = useState(false);
+  const [message, setMessage] = useState("");
 
   async function handleAddToCart() {
+    setAdding(true);
+    setMessage("");
     try {
       await addItem(product.productId, 1);
-      alert("Product added to cart");
-    } catch (error) {
-      console.error(error);
-      alert("Unable to add product");
+      setMessage("Added to cart.");
+    } catch {
+      setMessage("Could not add this item. Please sign in and try again.");
+    } finally {
+      setAdding(false);
     }
   }
 
   return (
-    <div>
+    <div className="product-info">
+      {product.categoryName && (
+        <span className="product-category">{product.categoryName}</span>
+      )}
       <h2>{product.name}</h2>
 
-      <h4 className="text-success mb-3">₹ {product.price}</h4>
+      <p className="product-detail-price">₹ {product.price}</p>
 
-      <p>
-        <strong>Category:</strong> {product.categoryName}
-      </p>
+      <p className="product-detail-description">{product.description}</p>
 
-      <p>
-        <strong>Popularity:</strong> ⭐ {product.popularity}
-      </p>
-
-      <hr />
-
-      <p>{product.description}</p>
-
-      <button className="btn btn-primary mt-3" onClick={handleAddToCart}>
-        Add To Cart
+      <button
+        className="btn btn-primary product-add-button"
+        type="button"
+        disabled={adding}
+        onClick={handleAddToCart}
+      >
+        {adding ? "Adding…" : "Add to cart"}
       </button>
+      {message && <p className="product-add-message" role="status">{message}</p>}
     </div>
   );
 }

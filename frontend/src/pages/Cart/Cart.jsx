@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   getCartItems,
   updateCartItem,
@@ -7,22 +7,49 @@ import {
 import CartItem from "../../components/cart/CartItem/CartItem";
 import CartSummary from "../../components/cart/CartSummary/CartSummary";
 import EmptyCart from "../../components/cart/EmptyCart/EmptyCart";
+import "./Cart.css";
 
 function Cart() {
   const [cartItems, setCartItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
 
-  useEffect(() => {
-    loadCartItems();
-  }, []);
-
-  const loadCartItems = async () => {
+  const loadCartItems = useCallback(async () => {
+    setLoading(true);
+    setHasError(false);
     try {
       const response = await getCartItems();
       setCartItems(response.data);
-    } catch (error) {
-      console.error(error);
+      setHasError(false);
+    } catch {
+      setHasError(true);
+    } finally {
+      setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    getCartItems()
+      .then((response) => {
+        if (active) {
+          setCartItems(response.data);
+          setHasError(false);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setHasError(true);
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const handleUpdateQuantity = async (item, quantity) => {
     try {
       await updateCartItem(item.cartId, {
@@ -31,8 +58,8 @@ function Cart() {
       });
 
       loadCartItems();
-    } catch (error) {
-      console.error(error);
+    } catch {
+      setHasError(true);
     }
   };
   const handleDeleteItem = async (cartId) => {
@@ -40,20 +67,48 @@ function Cart() {
       await deleteCartItem(cartId);
 
       loadCartItems();
-    } catch (error) {
-      console.error(error);
+    } catch {
+      setHasError(true);
     }
   };
+  if (loading) {
+    return <div className="container cart-state" role="status">Loading your cart…</div>;
+  }
+
+  if (hasError) {
+    return (
+      <div className="container cart-state" role="alert">
+        <h2>We couldn’t load your cart</h2>
+        <p>Please check your connection and try again.</p>
+        <button
+          className="btn btn-primary"
+          type="button"
+          onClick={() => {
+            setLoading(true);
+            loadCartItems();
+          }}
+        >
+          Try again
+        </button>
+      </div>
+    );
+  }
+
   if (cartItems.length === 0) {
     return <EmptyCart />;
   }
 
   return (
-    <div className="container mt-4">
-      <h2 className="mb-4">Shopping Cart</h2>
+    <section className="container shopping-cart-page">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">Your selections</p>
+          <h1>Shopping cart</h1>
+        </div>
+      </div>
 
-      <div className="row">
-        <div className="col-lg-8">
+      <div className="shopping-cart-layout">
+        <div className="shopping-cart-items">
           {cartItems.map((item) => (
             <CartItem
               key={item.cartId}
@@ -64,11 +119,11 @@ function Cart() {
           ))}
         </div>
 
-        <div className="col-lg-4">
+        <div className="shopping-cart-summary">
           <CartSummary cartItems={cartItems} />
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

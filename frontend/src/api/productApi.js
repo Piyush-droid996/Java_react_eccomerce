@@ -6,6 +6,8 @@ export const getAllProducts = (
   size = 5,
   sortBy = "productId",
   direction = "asc",
+  categoryId,
+  signal,
 ) => {
   return apiClient.get("/products", {
     params: {
@@ -14,11 +16,13 @@ export const getAllProducts = (
       size,
       sortBy,
       direction,
+      categoryId,
     },
+    signal,
   });
 };
-export const getProductById = (id) => {
-  return apiClient.get(`/products/${id}`);
+export const getProductById = (id, signal) => {
+  return apiClient.get(`/products/${id}`, { signal });
 };
 
 export const createProduct = (product) => {

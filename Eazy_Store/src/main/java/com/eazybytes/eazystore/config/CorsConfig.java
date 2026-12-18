@@ -15,14 +15,14 @@ public class CorsConfig {
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
-    	  System.out.println("######## CORS CONFIG LOADED ########");
 
         CorsConfiguration configuration = new CorsConfiguration();
 
 
         configuration.setAllowedOrigins(
                 Arrays.asList(
-                        "http://localhost:3000"
+                        "http://localhost:3000",
+                        "http://localhost:5173"
                 )
         );
 

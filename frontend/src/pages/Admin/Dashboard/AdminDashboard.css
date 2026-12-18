@@ -1,3 +1,64 @@
-.card {
-  border-radius: 12px;
+.admin-dashboard {
+  padding-bottom: 72px;
+}
+
+.admin-dashboard-heading {
+  padding: 18px 0 6px;
+}
+
+.admin-dashboard-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.admin-dashboard-heading > p:last-child {
+  margin: 10px 0 0;
+  color: var(--color-muted);
+}
+
+.admin-stat-card {
+  height: 100%;
+  padding: 22px !important;
+}
+
+.admin-stat-card h5 {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.admin-stat-card h2 {
+  margin: 8px 0 0;
+  color: var(--color-primary);
+  font-size: 1.8rem;
+}
+
+.admin-navigation-card {
+  border-color: var(--color-border);
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.admin-navigation-card:hover {
+  transform: translateY(-3px);
+  border-color: #b7c5f3;
+  box-shadow: var(--shadow-hover);
+}
+
+.admin-navigation-card h4 {
+  font-size: 1.1rem;
+}
+
+.admin-navigation-card p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+}
+
+@media (max-width: 575.98px) {
+  .admin-dashboard {
+    margin-top: 24px !important;
+    padding-bottom: 48px;
+  }
 }

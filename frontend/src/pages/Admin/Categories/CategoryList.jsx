@@ -4,10 +4,6 @@ import categoryService from "../../../services/categoryService";
 function CategoryList() {
   const [categories, setCategories] = useState([]);
 
-  useEffect(() => {
-    loadCategories();
-  }, []);
-
   const loadCategories = async () => {
     try {
       const response = await categoryService.getAllCategories();
@@ -16,6 +12,10 @@ function CategoryList() {
       console.error(error);
     }
   };
+
+  useEffect(() => {
+    loadCategories();
+  }, []);
 
   const handleDelete = async (categoryId) => {
     const confirmDelete = window.confirm(

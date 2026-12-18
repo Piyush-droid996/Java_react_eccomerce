@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title">
+  <title id="title">Sports</title>
+  <rect width="480" height="320" rx="24" fill="#e9fbf5"/>
+  <circle cx="382" cy="76" r="44" fill="#c9f3e5"/>
+  <circle cx="190" cy="155" r="78" fill="#10b981"/>
+  <path d="M112 155h156m-78-78v156m-55-133 110 110m0-110L135 210" fill="none" stroke="#d1fae5" stroke-linecap="round" stroke-width="10"/>
+  <path d="m304 98 62 34-17 106h-67l-17-106z" fill="#f97316"/>
+  <path d="M304 98v140m0-139-40 34m102 0-40-34m-73 34h113" fill="none" stroke="#ffedd5" stroke-linejoin="round" stroke-width="8"/>
+  <text x="240" y="294" fill="#047857" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">SPORTS &amp; FITNESS</text>
+</svg>

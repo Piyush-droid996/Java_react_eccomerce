@@ -1,30 +1,104 @@
 .category-section {
-  padding: 60px 80px;
-}
-
-.category-section h2 {
-  text-align: center;
-  margin-bottom: 40px;
+  padding-top: 64px;
+  padding-bottom: 52px;
 }
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .category-card {
-  padding: 25px;
-  background: #f5f7ff;
-  border-radius: 12px;
-  text-align: center;
+  position: relative;
+  display: flex;
+  min-height: 142px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--color-ink);
+  text-align: left;
   cursor: pointer;
-  transition: 0.3s;
-  border: 1px solid #eee;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease,
+    background-color 160ms ease;
 }
 
-.category-card:hover {
-  background: #2563eb;
-  color: white;
-  transform: translateY(-5px);
+.category-card:hover,
+.category-card.active {
+  transform: translateY(-3px);
+  border-color: #aab9f1;
+  background: #f3f5ff;
+  box-shadow: var(--shadow-card);
+}
+
+.category-card.active {
+  outline: 2px solid rgb(49 86 211 / 20%);
+}
+
+.category-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: #eef2ff;
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+.category-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.category-arrow {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: #9aa7bc;
+  font-size: 1.05rem;
+}
+
+.category-clear {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #eef2ff;
+  color: var(--color-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.category-clear:hover {
+  background: #e1e8ff;
+}
+
+@media (max-width: 991.98px) {
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .category-section {
+    padding-top: 44px;
+    padding-bottom: 40px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .category-card {
+    min-height: 120px;
+    padding: 14px;
+  }
 }

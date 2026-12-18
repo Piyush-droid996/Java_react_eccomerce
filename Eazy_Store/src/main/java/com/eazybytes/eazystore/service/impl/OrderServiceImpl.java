@@ -22,6 +22,7 @@ import com.eazybytes.eazystore.repository.OrderItemRepository;
 import com.eazybytes.eazystore.repository.OrderRepository;
 import com.eazybytes.eazystore.repository.UserRepository;
 import com.eazybytes.eazystore.service.OrderService;
+import com.eazybytes.eazystore.exception.OrderNotFoundException;
 
 @Service
 public class OrderServiceImpl implements OrderService {
@@ -176,45 +177,101 @@ public class OrderServiceImpl implements OrderService {
     }
 
 
-    @Override
-    public OrderResponse getOrderById(Long id) {
 
-        Order order = orderRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Order not found"));
+@Override
+public OrderResponse getOrderById(Long id) {
 
-        OrderResponse response = new OrderResponse();
+    Order order = orderRepository.findById(id)
+            .orElseThrow(() ->
+                    new OrderNotFoundException("Order not found"));
 
-        response.setOrderId(order.getOrderId());
-        response.setStatus(order.getStatus());
-        response.setTotalAmount(order.getTotalAmount());
-        response.setCreatedAt(order.getCreatedAt());
+    Authentication authentication =
+            SecurityContextHolder.getContext().getAuthentication();
 
-        // Customer Details
-        response.setCustomerName(order.getUser().getFirstName());
-        response.setCustomerEmail(order.getUser().getEmail());
+    boolean isAdmin = authentication.getAuthorities()
+            .stream()
+            .anyMatch(authority ->
+                    "ROLE_ADMIN".equals(authority.getAuthority()));
 
-        // Order Items
-        List<OrderItem> orderItems = orderItemRepository.findByOrder(order);
+    String loggedInEmail = authentication.getName();
+    String orderOwnerEmail = order.getUser().getEmail();
 
-        List<OrderItemResponse> items = new ArrayList<>();
-
-        for (OrderItem orderItem : orderItems) {
-
-            OrderItemResponse item = new OrderItemResponse();
-
-            item.setProductId(orderItem.getProduct().getProductId());
-            item.setProductName(orderItem.getProduct().getName());
-            item.setQuantity(orderItem.getQuantity());
-            item.setPrice(orderItem.getPrice());
-
-            items.add(item);
-        }
-
-        response.setItems(items);
-
-        return response;
+    if (!isAdmin && !loggedInEmail.equalsIgnoreCase(orderOwnerEmail)) {
+        throw new OrderNotFoundException("Order not found");
     }
+
+    OrderResponse response = new OrderResponse();
+
+    response.setOrderId(order.getOrderId());
+    response.setStatus(order.getStatus());
+    response.setTotalAmount(order.getTotalAmount());
+    response.setCreatedAt(order.getCreatedAt());
+
+    // Customer Details
+    response.setCustomerName(order.getUser().getFirstName());
+    response.setCustomerEmail(order.getUser().getEmail());
+
+    // Order Items
+    List<OrderItem> orderItems = orderItemRepository.findByOrder(order);
+
+    List<OrderItemResponse> items = new ArrayList<>();
+
+    for (OrderItem orderItem : orderItems) {
+
+        OrderItemResponse item = new OrderItemResponse();
+
+        item.setProductId(orderItem.getProduct().getProductId());
+        item.setProductName(orderItem.getProduct().getName());
+        item.setQuantity(orderItem.getQuantity());
+        item.setPrice(orderItem.getPrice());
+
+        items.add(item);
+    }
+
+    response.setItems(items);
+
+    return response;
+}
+
+
+    // public OrderResponse getOrderById(Long id) {
+
+    //     Order order = orderRepository.findById(id)
+    //             .orElseThrow(() ->
+    //                     new RuntimeException("Order not found"));
+
+    //     OrderResponse response = new OrderResponse();
+
+    //     response.setOrderId(order.getOrderId());
+    //     response.setStatus(order.getStatus());
+    //     response.setTotalAmount(order.getTotalAmount());
+    //     response.setCreatedAt(order.getCreatedAt());
+
+    //     // Customer Details
+    //     response.setCustomerName(order.getUser().getFirstName());
+    //     response.setCustomerEmail(order.getUser().getEmail());
+
+    //     // Order Items
+    //     List<OrderItem> orderItems = orderItemRepository.findByOrder(order);
+
+    //     List<OrderItemResponse> items = new ArrayList<>();
+
+    //     for (OrderItem orderItem : orderItems) {
+
+    //         OrderItemResponse item = new OrderItemResponse();
+
+    //         item.setProductId(orderItem.getProduct().getProductId());
+    //         item.setProductName(orderItem.getProduct().getName());
+    //         item.setQuantity(orderItem.getQuantity());
+    //         item.setPrice(orderItem.getPrice());
+
+    //         items.add(item);
+    //     }
+
+    //     response.setItems(items);
+
+    //     return response;
+    // }
     @Override
     public OrderResponse updateOrderStatus(Long orderId,
                                            OrderStatusRequest request) {
@@ -238,5 +295,5 @@ public class OrderServiceImpl implements OrderService {
 
         return response;
     }
-   
+
 }

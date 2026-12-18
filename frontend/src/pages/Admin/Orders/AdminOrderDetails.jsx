@@ -8,10 +8,6 @@ function AdminOrderDetails() {
   const [order, setOrder] = useState(null);
   const [status, setStatus] = useState("");
 
-  useEffect(() => {
-    loadOrder();
-  }, []);
-
   const loadOrder = async () => {
     try {
       const response = await orderService.getOrderById(id);
@@ -23,6 +19,10 @@ function AdminOrderDetails() {
       alert("Unable to load order");
     }
   };
+
+  useEffect(() => {
+    loadOrder();
+  }, [id]);
 
   const handleStatusUpdate = async () => {
     try {

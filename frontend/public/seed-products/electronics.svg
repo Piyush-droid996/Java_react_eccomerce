@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title">
+  <title id="title">Electronics</title>
+  <rect width="480" height="320" rx="24" fill="#eaf3ff"/>
+  <circle cx="385" cy="72" r="44" fill="#c6ddff"/>
+  <rect x="82" y="70" width="200" height="150" rx="18" fill="#2563eb"/>
+  <rect x="96" y="84" width="172" height="122" rx="10" fill="#f8fbff"/>
+  <path d="M142 244h80m-40-24v24m-67 13h134" fill="none" stroke="#1e3a8a" stroke-linecap="round" stroke-width="12"/>
+  <path d="M332 124a41 41 0 0 1 82 0v48h-82z" fill="#0f172a"/>
+  <path d="M343 124a30 30 0 0 1 60 0" fill="none" stroke="#60a5fa" stroke-width="8"/>
+  <text x="240" y="294" fill="#1e3a8a" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">ELECTRONICS</text>
+</svg>

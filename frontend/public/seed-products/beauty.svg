@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title">
+  <title id="title">Beauty and skincare</title>
+  <rect width="480" height="320" rx="24" fill="#fff5ed"/>
+  <circle cx="382" cy="74" r="46" fill="#ffe1ce"/>
+  <path d="M170 127h98v116h-98z" rx="12" fill="#fb923c"/>
+  <rect x="188" y="92" width="62" height="35" rx="8" fill="#9a3412"/>
+  <path d="M190 169h58m-58 22h58" stroke="#fff7ed" stroke-linecap="round" stroke-width="8"/>
+  <path d="M313 154h70v89h-70z" fill="#f472b6"/>
+  <path d="M323 154v-28h50v28m-40 29h30m-30 20h30" fill="none" stroke="#9d174d" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <text x="240" y="294" fill="#9a3412" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">BEAUTY &amp; SKINCARE</text>
+</svg>

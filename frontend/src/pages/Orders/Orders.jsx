@@ -4,10 +4,6 @@ import OrderCard from "../../components/orders/OrderCard/OrderCard";
 function Orders() {
   const [orders, setOrders] = useState([]);
 
-  useEffect(() => {
-    loadOrders();
-  }, []);
-
   const loadOrders = async () => {
     try {
       const response = await orderService.getOrders();
@@ -16,6 +12,10 @@ function Orders() {
       console.error(error);
     }
   };
+
+  useEffect(() => {
+    loadOrders();
+  }, []);
 
   return (
     <div className="container mt-4">

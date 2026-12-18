@@ -30,6 +30,8 @@ public class ProductController {
         this.productService = productService;
     }
 
+
+
     @PostMapping
     public ProductResponse createProduct(
             @Valid @RequestBody ProductRequest request) {
@@ -75,14 +77,17 @@ public class ProductController {
 
             @RequestParam(defaultValue = "productId") String sortBy,
 
-            @RequestParam(defaultValue = "asc") String direction) {
+            @RequestParam(defaultValue = "asc") String direction,
+
+            @RequestParam(required = false) Long categoryId) {
 
         return productService.getProducts(
                 keyword,
                 page,
                 size,
                 sortBy,
-                direction);
+                direction,
+                categoryId);
     }
     @GetMapping("/category/{categoryId}")
     public List<ProductResponse> getProductsByCategory(
