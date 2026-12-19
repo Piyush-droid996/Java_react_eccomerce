@@ -1,14 +1,8 @@
+
 .git
 .idea
 .vscode
-src
-.mvn
-mvnw
-mvnw.cmd
-pom.xml
-docker-compose.yml
 .env
 *.log
-target/classes
-target/test-classes
-target/surefire-reports
+target
+docker-compose.yml
