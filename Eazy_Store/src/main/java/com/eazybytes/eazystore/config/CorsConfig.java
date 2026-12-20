@@ -20,11 +20,12 @@ public class CorsConfig {
 
 
         configuration.setAllowedOrigins(
-                Arrays.asList(
-                        "http://localhost:3000",
-                        "http://localhost:5173"
-                )
-        );
+        Arrays.asList(
+                "http://localhost:3000",
+                "http://localhost:5173",
+                "https://java-react-eccomerce.vercel.app"
+        )
+);
 
 
         configuration.setAllowedMethods(
