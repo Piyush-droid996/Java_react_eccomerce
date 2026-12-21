@@ -1114,15 +1114,20 @@ The `main` branch is the stable non-AI application branch.
 - [Docker Implementation](./DOCKER_IMPLEMENTATION.md)
 ## System Architecture
 
-![EazyStore Production Architecture](docs/images/production-architecture.png)
+![EazyStore Production Architecture]
+<img width="1802" height="873" alt="image" src="https://github.com/user-attachments/assets/ca2c0a2b-7deb-46f3-8dd5-595c197cc48d" />
 
 ## Backend Request Lifecycle
 
-![Backend Request Lifecycle](docs/images/backend-request-lifecycle.png)
+![Backend Request Lifecycle]
+<img width="1581" height="850" alt="image" src="https://github.com/user-attachments/assets/68303024-fd96-4e73-85df-90e24b051474" />
+
 
 ## Customer and Administrator Workflows
 
-![Customer and Administrator Workflows](docs/images/customer-admin-workflows.png)
+![Customer and Administrator Workflows]
+<img width="1523" height="907" alt="image" src="https://github.com/user-attachments/assets/2f870f5a-1e23-44e2-a7f5-5a7baade8411" />
+
 
 ---
 
