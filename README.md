@@ -1112,6 +1112,17 @@ The `main` branch is the stable non-AI application branch.
 
 - [Docker Runbook](./DOCKER_RUNBOOK.md)
 - [Docker Implementation](./DOCKER_IMPLEMENTATION.md)
+## System Architecture
+
+![EazyStore Production Architecture](docs/images/production-architecture.png)
+
+## Backend Request Lifecycle
+
+![Backend Request Lifecycle](docs/images/backend-request-lifecycle.png)
+
+## Customer and Administrator Workflows
+
+![Customer and Administrator Workflows](docs/images/customer-admin-workflows.png)
 
 ---
 
